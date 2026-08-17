@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Career Quest | 2D Portfolio</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="startScreen" class="start-screen">
+    <div class="start-panel">
+      <p class="eyebrow">2D RPG Portfolio</p>
+      <h1>Career Quest</h1>
+      <p class="subtitle">Explore the map, discover portfolio areas, collect XP, and unlock a professional journey.</p>
+      <button id="startButton" class="primary-button">Start Journey</button>
+    </div>
+  </div>
+
+  <main class="game-shell">
+    <header class="top-bar">
+      <div>
+        <p class="small-label">Career Quest</p>
+        <h2>Portfolio Adventure</h2>
+      </div>
+      <div class="hud">
+        <div class="hud-item">
+          <span>XP</span>
+          <strong id="xpText">0</strong>
+        </div>
+        <div class="progress-wrap" aria-label="Portfolio discovery progress">
+          <div class="progress-top">
+            <span>Progress</span>
+            <strong id="progressText">0/6</strong>
+          </div>
+          <div class="progress-track">
+            <div id="progressFill" class="progress-fill"></div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <section class="game-area" aria-label="Career Quest game map">
+      <canvas id="gameCanvas" width="960" height="576"></canvas>
+      <div id="interactionPrompt" class="interaction-prompt">Press E to interact</div>
+      <div id="toast" class="toast" aria-live="polite"></div>
+    </section>
+
+    <aside class="instructions-panel">
+      <p><strong>Move:</strong> WASD / Arrow Keys</p>
+      <p><strong>Interact:</strong> E</p>
+      <p><strong>Close:</strong> ESC</p>
+    </aside>
+  </main>
+
+  <div id="modalOverlay" class="modal-overlay" aria-hidden="true">
+    <section class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button id="closeModal" class="close-button" aria-label="Close panel">x</button>
+      <div id="modalContent"></div>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
